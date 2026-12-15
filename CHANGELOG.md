@@ -36,6 +36,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `test/parse-baseline.txt`: a difference in error recovery on a valid file
   from the regenerated parse tables, not an improvement. An unrelated grammar
   change moves it by the same amount.
+- An operator after whitespace on the same line and touching its operand in
+  argument position is a prefix on that argument, as FSC's adjacent-prefix rule
+  makes it (#243): `g &v 2` is `g (&v) 2` and `f -x` is `f (-x)`, no longer
+  `(g & v) 2` and `f - x`. This covers `-`, `+`, `-.`, `+.`, `%`, `%%`, `&` and
+  `&&`. The prefix binds tighter than application but looser than dot and
+  index, so `g &a.[0]` and `g -(x) 2` keep the index and parens inside it;
+  `x & y`, `x&y` and `g -1` are unchanged.
 
 ## [0.3.13] - 2026-11-18
 
